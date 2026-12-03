@@ -392,7 +392,7 @@ function famHtml(u, m, ctx) { // 묶음 카드 안: 같이 묶인 낱말(접힘)
   const F = FAMS[u.fam] || { label: '', kind: '' }, others = u.mem.filter(x => x !== u.lead), W = unitsOf(scope, false, year, m);
   const wr = new Map(), wu = new Map(); W.units.forEach(w => { wr.set(w.lead, W.MR.get(w)); wu.set(w.lead, w); });
   const sOf = x => wu.has(x) ? wordOf(wu.get(x), W, year, m) : stateOf(profile(x, year), m);
-  // 같은 품목의 다른 이름 묶음(고정 대표 — 귤 · 감귤 …)은 한 품목이라 철 낱말도 카드 하나(C4) — 낱말마다 다른 철 낱말을 붙이지 않고 찾는 흐름 그림만
+  // 같은 품목의 다른 이름 묶음(고정 대표가 있는 묶음)은 한 품목이라 철 낱말도 카드 하나(C4) — 낱말마다 다른 철 낱말을 붙이지 않고 찾는 흐름 그림만
   const same = u.mem.some(x => x.fl), leadSt = wordOf(u, ctx, year, m), diff = {};
   if (!same) others.forEach(x => { const s = sOf(x); if (s !== leadSt && s !== 'rest') (diff[s] = diff[s] || []).push(x['name']); });
   const note = Object.keys(diff).map(s => diff[s].join(' · ') + ': \'' + STATE[s] + '\'').join(' / ');
